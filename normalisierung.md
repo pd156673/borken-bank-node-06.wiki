@@ -1,13 +1,14 @@
 # Normalisierung
 
-These: 20% der Daten in Unternehmen werden in Excel verwaltet.
+## These: 20% der Daten in Unternehmen werden in Excel verwaltet.
 
-Was ist der Vorteil einer relationalen Datenbank gegenüber Excel?
-Mt Lese- und Schreibrechten kann der Zugriff in Datenbanken gesteuert werden.
-Datenbanken können viel größere Datenmengen effizienter verwalten. Excel ist begrenzt und wird ggf. langsam.
-Bei gleichzeitiger Bearbeitung sind in Excel ggf. Sperrungen der Datei möglich.
-In Excel sind die Daten u.U. redundant. Datenbanken vermeiden Redundanz. Redundanz bedeutet, dass Daten mehrfach gespeichert werden und sich dadurch evtl. widersprechen.
-In Datenbanken kann man verhindern, dass Daten (versehentlich) gelöscht werden, die an anderer Stelle noch benötigt werden.
+### Was ist der Vorteil einer relationalen Datenbank gegenüber Excel?
+* Mit Lese- und Schreibrechten kann der Zugriff in Datenbanken gesteuert werden.
+* Datenbanken können viel größere Datenmengen effizienter verwalten. Excel ist begrenzt und wird ggf. langsam.
+* Bei gleichzeitiger Bearbeitung sind in Excel ggf. Sperrungen der Datei möglich.
+* In Excel sind die Daten u.U. redundant. Datenbanken vermeiden Redundanz. Redundanz bedeutet, dass Daten mehrfach gespeichert werden und sich dadurch evtl. widersprechen.
+* In Datenbanken kann man verhindern, dass Daten (versehentlich) gelöscht werden, die an anderer Stelle noch benötigt werden.
+
 Beispiel zur Redundanz in Excel:
 
 | Vorname | Nachname | PLZ   | Ort    |
@@ -15,9 +16,9 @@ Beispiel zur Redundanz in Excel:
 | Till    | Muster   | 46327 | Borken |
 In der Beispieltabelle widersprechen sich die Postleitzahlen. Es ist unklar, welche PLZ richtig ist. In Datenbanken werden Daten widerspruchsfrei gespeichert.
 
-Wie speichern wir Daten in einer Datenbank so ab, dass die Fehler oben vermieden werden?
-Beispiel CD-Sammlung
-grafik
+# Wie speichern wir Daten in einer Datenbank so ab, dass die Fehler oben vermieden werden?
+## Beispiel CD-Sammlung
+
 
 Die Daten werden nun schrittweise für die Datenbank aufbereitet.
 Die Daten werden in die erste Normalform (1NF) gebracht
@@ -34,11 +35,13 @@ Problem #1: Die Liednamen werden hier aufgezählt Problem #2: Zeilen müssen ein
 
 Lösung #1: Die Aufzählung wird aufgelöst, indem für jedes Lied eine weitere Zeile hinzugefügt wird. Lösung #2: Künstername + CDTitel + Liedname werden zum zusammengesetzten PK.
 
+``
 | **Künstlername** | Geburtsdatum | **CDTitel** | Label | LandKürzel | Land      | **Liedname**          | Spieldauer |
 | Santana          | 20.7.47      | Best of     | TCM   | Bra        | Brasilien | Black Magic Woman     | 56:32      |
 | Santana          | 20.7.47      | Best of     | TCM   | Bra        | Brasilien | Europa                | 56:32      |
 | Santana          | 20.7.47      | Best of     | TCM   | Bra        | Brasilien | Aqua Marine           | 56:32      |
 usw.
+``   
      
 CD-Sammlung (Künstlername, Geburtsdatum, CDTitel, Label, LandKürzel, Land, Liedname, Spieldauer)
 
@@ -52,15 +55,16 @@ Konkret: "Können Sie mir das Geburtsdatum nennen, wenn ich den Künstlername 'S
 
 Wenn die Antwort "Ja." ist, dann wird jetzt das Nichtschlüsselattribut in eine neue Tabelle verschoben. Der Künstlername wird zum Primärschlüsselattribut der neuen Tabelle. Die Tabellen sehen jetzt so aus:
 
-CD-Sammlung (Künstlername, CDTitel Liedname)
+```
+3NF_CD-Sammlung (Künstlername, CDTitel Liedname)
 
-Künstler (Künstlername, Geburtsdatum)
+3NF_Künstler (Künstlername, Geburtsdatum)
 
 KünstlerCD (Künstlername, CDTitel, Label, LandKürzel, Land, Spieldauer)
-
+```
 Forderungen der 3NF nach Codd
 Tabelle muss bereits in 2NF sein.
 Es darf keine Abhängigkeiten zwischen Nichtschlüsselattributen geben.
-Für jedes Nichtschlüsselattribut ist die Frage zu stellen: "Können Sie mir den Wert nennen, wenn ich den WErt eines anderen Nichtschlüsselattributs gebe?
+Für jedes Nichtschlüsselattribut ist die Frage zu stellen: "Können Sie mir den Wert nennen, wenn ich den Wert eines anderen Nichtschlüsselattributs gebe?
 
 Konkret: "Können Sie mir das Land nennen, wenn ich Ihnen "DE" gebe?
